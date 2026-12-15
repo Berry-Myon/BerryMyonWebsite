@@ -11,109 +11,196 @@ hide:
 <div class="course-layout" markdown="1">
 <article class="course-main course-article" markdown="1">
 
-## 题目
+## 基于强化学习的无人帆船运动控制
 
-基于强化学习的无人帆船运动控制。
-
-## 摘要
-
-无人帆船是一种高效且环保的海上智能移动机器人，被广泛应用于海洋科学研究、资源开发等领域。毕业设计结合强化学习理论，设计并改进 PPO 算法用于无人帆船的运动控制，实现无人帆船的自主运动。
-
-研究内容：
-
-1. 分析无人帆船和强化学习研究现状，建立无人帆船的简化机械模型、运动学模型和动力学模型，使用 Lyapunov 稳定性判别法第二法验证模型稳定性。
-2. 使用反馈控制法设计控制律，构建并测试仿真环境。对控制律进行优化设计，并从能量角度评估改进前后的方法。
-3. 介绍 A2C、PPO、SAC 三种强化学习算法，设计状态空间、动作空间和奖励函数，通过数值仿真实验评估和对比三个模型。
-
-关键词：无人帆船、强化学习、反馈控制法、PPO 算法。
+帆船从 \((70,15)\) 出发，驶向目标点 \((45,25)\)，风向固定为 \(-\pi/2\)。起航时，船离目标较远，航向偏差也大，线性反馈给出的航速和转速很快同时达到上限。怎样让帆船在急转弯前先减速？在相同的起点和终点之间，不同的控制策略又会走出怎样的航线？
 
 ## 无人帆船模型
 
-机械模型包括船体、船帆及桅杆、龙骨和船舵四部分。船体采用 V 字形窄船体的单体船结构，用于降低水阻并提升运动效率与稳定性。
+船体采用 V 字形窄船体的单体船结构。忽略升沉和俯仰，保留纵荡、横荡、横摇和偏航四个自由度。船帆、龙骨和船舵按刚性水翼处理，假定流体在同一水翼上的速度和方向一致。
 
-模型假设：
+<div class="course-gallery" markdown="1">
+<figure class="course-figure" markdown="1">
+[![船体、桅杆、船帆、船舵与龙骨](../assets/course/thesis-sailboat/model.jpg)](../assets/course/thesis-sailboat/model.jpg)
+<figcaption>船体、桅杆、船帆、船舵与龙骨</figcaption>
+</figure>
+<figure class="course-figure" markdown="1">
+[![帆船 B、目标点 D 与航向偏差](../assets/course/thesis-sailboat/coordinates.jpg)](../assets/course/thesis-sailboat/coordinates.jpg)
+<figcaption>帆船 B、目标点 D 与航向偏差</figcaption>
+</figure>
+</div>
 
-- 忽略浮沉和俯仰运动，研究平面平动、翻滚与偏航运动，简化成 4 自由度模型。
-- 忽略船帆、龙骨和船舵形状变化，将其视为流体中理想水翼结构。
-- 假设流体速度和方向在同一水翼结构上保持一致。
-
-用 Lyapunov 第二法分析模型稳定性。构造得到的 Lyapunov 函数正定，一次导数负定，并且系统在 \(\|(u,v,p)\|\to\infty\) 时满足 \(V\to\infty\)，因此模型大范围渐近稳定。
-
-## 反馈控制法
-
-反馈控制律为：
+设船的位置为 \((x,y)\)，目标为 \((x_d,y_d)\)，航向为 \(\theta\)。用相对位置计算目标距离 \(\rho\)、目标方位角 \(\beta\) 和航向偏差 \(\Delta\theta\)：
 
 \[
-\begin{cases}
-v=k_\rho\rho+k_\beta\beta\\
-\omega=k_\alpha\Delta\theta
-\end{cases}
+\begin{aligned}
+\Delta x&=x_d-x,\qquad \Delta y=y_d-y,\\
+\rho&=\sqrt{\Delta x^2+\Delta y^2},\\
+\beta&=\operatorname{atan2}(\Delta y,\Delta x),\\
+\Delta\theta&=\operatorname{wrap}_{[-\pi,\pi]}(\beta-\theta).
+\end{aligned}
 \]
 
-控制量含义：
+## 反馈控制
 
-- \(v\)：平动速度。
-- \(\omega\)：角速度。
-- \(\rho\)：无人帆船到目标点的距离。
-- \(\beta\)：航向与目标方向的夹角。
-- \(\Delta\theta\)：当前朝向偏差。
+### 距离与航向反馈
 
-优化反馈控制法考虑高速转向时的稳定性。从能量角度对两种反馈控制方法做评估，帆船长度取 1.5m，宽度取 0.8m。结果是：优化反馈控制法需要更长行进距离，能量消耗比传统反馈控制法增加约 30%，但能够避免高速行进时快速转向。
+线速度 \(v\) 随目标距离减小，角速度 \(\omega\) 由航向偏差和目标方位角共同决定：
+
+\[
+\begin{aligned}
+v &= k_\rho\rho,\\
+\omega &= k_\alpha\Delta\theta+k_\beta\beta.
+\end{aligned}
+\]
+
+取 \(k_\rho=0.05\)，\(k_\alpha=0.3\)，\(k_\beta=0.02\)，反馈控制的采样频率为 10 Hz。
+
+| 运动量 | 上限 | 变化率上限 |
+| --- | ---: | ---: |
+| 线速度 | 0.3 m/s | 0.08 m/s² |
+| 角速度 | 4.5°/s | 1.2°/s² |
+
+起点到目标点的距离为 \(\sqrt{725}\approx26.93\) m，初始速度指令约为 1.35 m/s，超过了 0.3 m/s 的上限。此时一边加速一边转弯，帆船会沿着一段较大的圆弧驶向目标。
+
+### 按曲率减速
+
+将曲率 \(\kappa\) 引入速度控制。取 \(k_1=0.5,\ k_2=0.8\)，令 \(\delta=\arctan(-k_1\beta)\)，有
+
+\[
+\begin{aligned}
+\kappa&=\frac{1}{\rho}\left[k_2(\Delta\theta-\delta)
++\left(1+\frac{k_1}{1+(k_1\beta)^2}\right)\sin\Delta\theta\right],\\
+v&=\frac{v_{\mathrm{lim}}}{1+5\kappa^2},\qquad \omega=v\kappa.
+\end{aligned}
+\]
+
+航线接近直线时，船速接近上限。进入急弯后，曲率增大，船速随之下降。取船长 \(a=1.5\) m、船宽 \(b=0.8\) m，按平动与转动动能构造累计损失指标：
+
+\[
+J=\sum_t\left(v_t^2+\frac{a^2+b^2}{12}\omega_t^2\right).
+\]
+
+<div class="course-gallery" markdown="1">
+<figure class="course-figure" markdown="1">
+[![线性反馈与曲率反馈的航线](../assets/course/thesis-sailboat/feedback-paths.png)](../assets/course/thesis-sailboat/feedback-paths.png)
+<figcaption>线性反馈与曲率反馈的航线</figcaption>
+</figure>
+<figure class="course-figure" markdown="1">
+[![两种反馈控制的累计损失](../assets/course/thesis-sailboat/feedback-cost.png)](../assets/course/thesis-sailboat/feedback-cost.png)
+<figcaption>两种反馈控制的累计损失</figcaption>
+</figure>
+</div>
+
+加入曲率反馈后，帆船避开了高速急转，航程也有所增加。这次仿真中，累计损失比线性反馈高约 30%。
+
+### ROS 与 Gazebo 仿真
+
+在 Virtual RobotX（VRX）中，船体 `base_link` 通过桅杆 `mast_link` 连接船帆 `sail_link`，通过舵架 `rudder_holder_link` 连接船舵 `rudder_link`。在 Gazebo 中加载船体模型，使用改进后的反馈控制律完成定点航行。
+
+<figure class="course-figure" markdown="1">
+[![VRX 无人帆船模型与定点航行仿真](../assets/course/thesis-sailboat/vrx.jpg)](../assets/course/thesis-sailboat/vrx.jpg)
+<figcaption>VRX 无人帆船模型与定点航行仿真</figcaption>
+</figure>
 
 ## 强化学习控制
 
-使用 A2C、PPO 和 SAC 三种方法。
+### 状态与动作
 
-| 方法 | 分类 | 动作空间 |
-| --- | --- | --- |
-| A2C | 基于值和策略 | 离散或连续 |
-| SAC | 基于值和策略 | 连续 |
-| PPO | 基于策略 | 离散或连续 |
+在 Gymnasium 中，观测量取目标点相对帆船的位置 \(s_t=(\Delta x_t,\Delta y_t)^\top\)，动作取线速度和角速度 \(a_t=(v_t,\omega_t)^\top\)。比较 A2C、PPO-Clip 和 SAC 时使用同一组物理量上限。
 
-状态空间和动作空间：
+训练环境接收两个分量均在 \([-3,3]\) 内的动作 \(z\)。用标准正态分布的累积分布函数 \(\Phi\) 将动作映射到速度范围：
 
 \[
-\begin{cases}
-s=[\Delta x,\Delta y]^T\\
-a=[v,\omega]^T
-\end{cases}
+v_t=0.3\,\Phi(z_1),\qquad
+\omega_t=\omega_{\mathrm{lim}}[2\Phi(z_2)-1].
 \]
 
-奖励函数由三部分组成：
+例如 \(z=(0,0)\) 对应速度 0.15 m/s、角速度 0。给定采样间隔 \(\Delta t\)，按当前航向更新位置，再更新航向：
+
+```python
+self.place[0] += self.velocity[0] * math.cos(self.orientation[2]) * self.time
+self.place[1] += self.velocity[0] * math.sin(self.orientation[2]) * self.time
+self.orientation[2] += self.velocity[1] * self.time
+self.state = self.goal - self.place
+```
+
+### 距离与速度奖励
+
+以目标点为圆心、2 m 为半径划定到达区域。设计距离奖励时，区域外取 \(-d_t\)，其中 \(d_t=\|s_t\|_2\)，区域内取 1000。训练时以 `distance_to_goal < 2` 结束回合，实际每步奖励按下式计算：
 
 \[
-R=R_p+R_v+R_0
+\begin{aligned}
+r_t={}&-d_t-10(v_t-v_{t-1})^2-25(\omega_t-\omega_{t-1})^2\\
+&-v_t^2-\omega_t^2-1.
+\end{aligned}
 \]
 
-- \(R_p\)：距离奖励。
-- \(R_v\)：速度和角速度奖励。
-- \(R_0\)：每步固定奖励。
+<div class="course-gallery" markdown="1">
+<figure class="course-figure" markdown="1">
+[![到目标点的距离与到达半径](../assets/course/thesis-sailboat/reward-position.jpg)](../assets/course/thesis-sailboat/reward-position.jpg)
+<figcaption>到目标点的距离与到达半径</figcaption>
+</figure>
+<figure class="course-figure" markdown="1">
+[![相邻采样时刻的速度与角速度变化](../assets/course/thesis-sailboat/reward-velocity.jpg)](../assets/course/thesis-sailboat/reward-velocity.jpg)
+<figcaption>相邻采样时刻的速度与角速度变化</figcaption>
+</figure>
+</div>
 
-速度奖励：
+速度变化项限制突然加速和急转，每步固定扣 1 分，停在原地也会持续损失奖励。计算相邻两步的差值时要单独保存上一时刻的速度。若直接赋值 `self.pre_velocity = self.velocity`，下次原地更新数组时，两者会同时改变。可以在更新前用 `self.velocity.copy()` 保存快照。
 
-\[
-R_v=K_aa^2+K_bb^2+K_vv^2+K_\omega\omega^2
-\]
+## A2C、PPO 与 SAC 的对比
 
-## 仿真结果
+最大训练步数从 500 增至 2000，每次增加 100，每档重复 25 次。成功率取进入目标圆的次数占比。
 
-实验设置初始位置为 \((70,15)\)，目标位置为 \((45,25)\)，最大迭代更新次数为 1000。
+<div class="course-gallery" markdown="1">
+<figure class="course-figure" markdown="1">
+[![不同训练步数下的到达成功率](../assets/course/thesis-sailboat/success-rate.png)](../assets/course/thesis-sailboat/success-rate.png)
+<figcaption>不同训练步数下的到达成功率</figcaption>
+</figure>
+<figure class="course-figure" markdown="1">
+[![不同训练步数下的平均运行时长](../assets/course/thesis-sailboat/runtime.png)](../assets/course/thesis-sailboat/runtime.png)
+<figcaption>不同训练步数下的平均运行时长</figcaption>
+</figure>
+</div>
 
-三种模型平均运行时长：
+最大训练步数取 1000 时，A2C 平均用时 1.90 s，PPO 为 2.72 s，SAC 为 16.21 s。下图中的三条航线都进入了目标圆。
 
-| 模型 | 平均运行时长 |
-| --- | ---: |
-| A2C | 1.90 s |
-| PPO | 2.72 s |
-| SAC | 16.21 s |
+<div class="course-gallery" markdown="1">
+<figure class="course-figure" markdown="1">
+[![三种策略的航线与目标圆](../assets/course/thesis-sailboat/rl-paths.png)](../assets/course/thesis-sailboat/rl-paths.png)
+<figcaption>三种策略的航线与目标圆</figcaption>
+</figure>
+<figure class="course-figure" markdown="1">
+[![沿各条航线累加的损失](../assets/course/thesis-sailboat/rl-cost.png)](../assets/course/thesis-sailboat/rl-cost.png)
+<figcaption>沿各条航线累加的损失</figcaption>
+</figure>
+</div>
 
-实验结果：
+按图中各条轨迹逐步累加 \(J\)，并计算最后一个位置到目标点的距离：
 
-- 三种算法成功率相近，SAC 略高。
-- SAC 训练时间明显长于 A2C 和 PPO。
-- A2C 的能量损失明显高于另外两种算法。
-- PPO 的能量损失最少，约为 A2C 的三分之二。
-- 综合稳定性、运行效率和性能，PPO 表现最佳。
+| 策略 | 航行步数 | 终点距离 / m | 累计损失 \(J\) |
+| --- | ---: | ---: | ---: |
+| A2C | 106 | 1.768 | 9.468 |
+| PPO | 191 | 1.947 | 5.547 |
+| SAC | 166 | 1.968 | 5.943 |
+
+A2C 用 106 步就进入目标圆，累计损失却最高。PPO 航行了 191 步，累计损失最低。SAC 的成功率整体略高，训练用时约为 PPO 的 6 倍。
+
+### 缩短 PPO 的采样间隔
+
+保持起点、目标点和 1000 步训练预算不变，将位置和航向更新中的 \(\Delta t\) 从 1 s 缩短为 0.8 s。同样以 0.3 m/s 直航一步，位移由 0.30 m 缩短到 0.24 m。缩短采样间隔后，转弯处的航线更平滑，累计损失也有所下降。
+
+<div class="course-gallery" markdown="1">
+<figure class="course-figure" markdown="1">
+[![改变采样间隔前后的 PPO 航线](../assets/course/thesis-sailboat/ppo-paths.png)](../assets/course/thesis-sailboat/ppo-paths.png)
+<figcaption>改变采样间隔前后的 PPO 航线</figcaption>
+</figure>
+<figure class="course-figure" markdown="1">
+[![改变采样间隔前后的 PPO 累计损失](../assets/course/thesis-sailboat/ppo-cost.png)](../assets/course/thesis-sailboat/ppo-cost.png)
+<figcaption>改变采样间隔前后的 PPO 累计损失</figcaption>
+</figure>
+</div>
 
 </article>
 

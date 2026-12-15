@@ -1,4 +1,5 @@
 ---
+template: cosplay.html
 hide:
   - toc
 ---

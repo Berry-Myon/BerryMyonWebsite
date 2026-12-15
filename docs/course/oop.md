@@ -13,7 +13,7 @@ hide:
 
 ## 周练
 
-完成了表达式求值和成绩表整理两个练习。
+### 中缀表达式求值
 
 表达式求值读取中缀表达式，将数字保留为非负整数，将运算符映射成负数，再用栈转成后缀表达式。计算阶段再次使用栈弹出左右操作数，支持 `+`、`-`、`*`、`/`、`%` 和括号。
 
@@ -27,7 +27,18 @@ case '(': infix.push_back(-6); break;
 case ')': infix.push_back(-7); break;
 ```
 
-成绩表整理读取逗号分隔的学生、课程和成绩记录，按编号和课程名排序，输出课程成绩表与平均分。
+以 `18 / (3 + 3) - 1` 为例，后缀表达式为 `18 3 3 + / 1 -`。遇到减法、除法或取余时，先弹出右操作数，再弹出左操作数。
+
+| 读入 | 操作数栈（栈底 → 栈顶） |
+| --- | --- |
+| `18 3 3` | 18，3，3 |
+| `+` | 18，6 |
+| `/` | 3 |
+| `1 -` | 2 |
+
+### 成绩表整理
+
+读取逗号分隔的学生、课程和成绩记录，按编号和课程名排序，输出课程成绩表与平均分。
 
 ## 引用计数字符串
 
@@ -76,6 +87,25 @@ UCPointer &operator=(const UCPointer<T> &p){
 }
 ```
 
+### 拷贝与赋值
+
+```cpp
+String s1("Hello");
+String s2 = s1;
+String s3("bye");
+s1 = s3;
+String s4("bye");
+```
+
+| 操作 | 第一份 `"Hello"` | 第一份 `"bye"` | 第二份 `"bye"` |
+| --- | --- | --- | --- |
+| 拷贝构造 `s2` | s1、s2（2） | — | — |
+| 构造 `s3` | s1、s2（2） | s3（1） | — |
+| 赋值 `s1 = s3` | s2（1） | s1、s3（2） | — |
+| 构造 `s4` | s2（1） | s1、s3（2） | s4（1） |
+
+`s1 = s3` 先让原来的 `"Hello"` 少一个引用，再给 `s3` 指向的对象增加一个引用。`s4` 单独分配了存储空间，`s1 == s4` 仍然成立，因为 `operator==` 比较的是字符串内容。
+
 使用 g++ 编译后的测试输出：
 
 ```text
@@ -94,13 +124,72 @@ operator+ 2	PASS 1 10
 
 ## MUD 文字冒险项目
 
-MUD 文字冒险游戏包括以下系统：
+### 二楼教室 · 试玩
 
-- 人物系统：理智值、道具背包、点位移动、单步移动、交互、查看任务、背包、说话。
-- 场景系统：一楼到四楼、楼梯和密室。相似场景有不同的剧情、道具和交互。
-- 道具系统：部分道具需要先获得，再经过交互转化。
-- 结局系统：BAD END、NORMAL END、TRUE END。
-- 调试指令：`JUMP` 用于跳转场景，`GIVE` 用于发放指定道具。
+教室里空无一人。课桌里有一本校园恐怖小说，黑板上留着血迹，走到 5 号位才发现门上了锁。
+
+<style>
+.oop-room pre { padding: 1em; font: 1rem/1.45 "SimSun", monospace; background: var(--md-code-bg-color); }
+.oop-room button { margin: 0 .3em .5em 0; padding: .5em .8em; border: 1px solid var(--course-blue); border-radius: .4em; }
+.oop-room button:is(:hover, :focus-visible, [aria-pressed="true"]) { background: #246297; color: white; }
+.oop-room [role="status"] { min-height: 3.7em; }
+</style>
+<div class="oop-room" hidden>
+  <pre aria-label="二楼教室地图"></pre>
+  <div role="group" aria-label="选择移动点位">
+    <button type="button" data-go="1">1 课桌</button>
+    <button type="button" data-go="2">2 黑板</button>
+    <button type="button" data-go="3">3 窗边</button>
+    <button type="button" data-go="4">4 桶旁</button>
+    <button type="button" data-go="5">5 前门</button>
+  </div>
+  <div>
+    <button type="button" data-act>ACT 互动</button>
+    <button type="button" data-pack>BACKPACK 背包</button>
+    <button type="button" data-reset>重来</button>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</div>
+<script src="../javascripts/oop-room.js" defer></script>
+
+### 场景和点位
+
+`scene` 用 `block` 存放地图，`x_loc`、`y_loc` 存放交互点坐标。显示地图时逐行扫描，先画玩家，再画点位编号，其他位置照原样输出墙壁、桌椅和窗户。
+
+```cpp
+int loc(int x, int y) {
+    for (int i = 1; i <= n_loc; i++) {
+        if (x == x_loc[i] && y == y_loc[i]) return i;
+    }
+    return 0;
+}
+```
+
+`GO 4` 直接移到桶旁的 (2, 1)，`GO 5` 移到门口的 (9, 2)。切换场景时，`player` 同时更新场景号、坐标和点位号。
+
+```cpp
+void set_scene(int scene, int loc = 1) {
+    scene_index = scene;
+    move(S[scene].xloc(loc), S[scene].yloc(loc));
+    pos_index = loc;
+}
+```
+
+### 背包与交互
+
+在 4 号位执行 `ACT` 后，`itemget[1]` 记下钥匙已经拾取，`give(1, 1)` 把一把钥匙放入背包。此时到门边执行 `ACT`，门仍然打不开。打开 `BACKPACK`，选择编号 1，`holding` 才会变为 1。
+
+```cpp
+if (have_amount(1) > 0) {
+    if (holding != 1) {
+        printf("【你】:先打开背包，把钥匙拿在手上吧\n");
+    } else {
+        printf("【你】:没错，钥匙正好可以插进去\n");
+        printf("<门>:咔哒---\n");
+        set_scene(2);
+    }
+}
+```
 
 <div class="course-gallery" markdown="1">
 <figure class="course-figure" markdown="1">
@@ -113,20 +202,26 @@ MUD 文字冒险游戏包括以下系统：
 </figure>
 </div>
 
-三个结局的达成条件：
+### 教学楼的线索
+
+| 楼层 | 场景与线索 |
+| --- | --- |
+| 四楼 | 花盆里的手电筒能照亮停电的一楼。语文办公室有剧情线索，数学办公室有道具和密码，主任办公室通往密室。 |
+| 三楼 | 走廊里的习题册答案与密码有关。 |
+| 二楼 | 从教室进入走廊，在厕所处理道具。 |
+| 一楼 | 美术教室设有陷阱，收发室需要密码，音乐教室里可以演奏乐器。 |
+
+找齐一对白色高跟鞋，其中一只需要先处理。物归原主后，一楼恢复供电。在音乐教室演奏乐器可以取得大门钥匙，开门便直接进入普通结局。
+
+进入密室会扣除 50 点理智值。密室内只能用 `GO DOWN`、`GO RIGHT` 等指令逐格移动。广播用 `SPEAK`，调试时可以用 `JUMP` 切换场景、`GIVE` 发放道具。
+
+### 结局
 
 | 结局 | 达成条件 |
 | --- | --- |
 | 昏迷不醒 | 任意时刻理智值低于 0 或等于 0 |
 | 逃出生天 | 获得大门钥匙，恢复一楼电力，从大门逃脱 |
 | 真相永存 | 理智值高于 50 时进入密室并触发最后剧情 |
-
-探索难点：
-
-- 道具使用方式隐藏在剧情中，玩家需要阅读看似无用的剧情。
-- 地图较大，相似场景多，重复探索会受到理智值限制。
-- 两个密码的获取和使用方式不同。
-- `SPEAK` 与单步移动有特定使用时机。
 
 </article>
 

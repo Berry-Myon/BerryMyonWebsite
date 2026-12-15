@@ -13,12 +13,13 @@ hide:
 | 项目 | 记录 |
 | --- | --- |
 | 标题 | Learning Provable Neural Network Observer for Uncertain Dynamical Systems |
-| 状态 | 已录用（Poster） |
-| 会议 | NeurIPS 2026 |
+| 会议 | [NeurIPS 2026 · Poster](https://neurips.cc/virtual/2026/poster/148288) |
 | 主题 | 不确定动力系统中的可证明神经网络观测器 |
 | 论文 | [arXiv:2609.30819](https://arxiv.org/abs/2609.30819) · [PDF](https://arxiv.org/pdf/2609.30819) |
 | 公开日期 | 2026 年 9 月 25 日 |
 | 代码 | [LearningNeuralNetworkObserver](https://github.com/Berry-Myon/LearningNeuralNetworkObserver) |
+
+<a href="../assets/research/neurips2026-poster.png"><img src="../assets/research/neurips2026-poster.png" width="3456" height="2304" decoding="async" alt="NeurIPS 2026 海报：两阶段训练、稳定性证明与三组实验（查看大图）"></a>
 
 ## 研究主题
 
@@ -27,7 +28,7 @@ hide:
 采用两阶段训练：
 
 1. Point-Guided Lyapunov Pre-Training：在误差状态空间采样，先用点值 Lyapunov 损失训练高容量观测器。
-2. LMI-Based Fine-Tuning：从预训练参数出发，微调到满足 \(H(\theta)\prec O\)，得到全局 Lyapunov 证书。
+2. LMI-Based Fine-Tuning：从预训练参数出发，微调到满足 \(H(\theta)\prec 0\)，得到全局 Lyapunov 证书。
 
 ![两阶段神经网络观测器训练框架](../assets/research/neurips2026-framework.png)
 
@@ -175,7 +176,7 @@ X'=X+\sigma\frac{Y}{\|Y\|}\|X\|,\qquad X\in\{A,C\}.
 
 ![X-29 两阶段训练与纯 LMI 优化的误差变化](../assets/research/neurips2026-training-ablation.png)
 
-| 方法 | 时间 / s | MSE |
+| 方法 | 时间 / s | RMSE / m |
 | --- | --- | --- |
 | Point-Guided | 99.53 | 1.0645 |
 | LMI Gradient Descent | 2210.39 | 0.0707 |

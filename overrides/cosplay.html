@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <style>
+    .md-typeset .course-gallery img { height: auto; }
+  </style>
+{% endblock %}
+
+{# 相册没有公式，保留主题脚本和日夜切换，跳过 MathJax。 #}
+{% block scripts %}
+  {% set assets = namespace(html=super()) %}
+  {% for script in config.extra_javascript if "mathjax" in (script | string) %}
+    {% set assets.html = assets.html | replace(script | script_tag, "") %}
+  {% endfor %}
+  {{ assets.html }}
+{% endblock %}
