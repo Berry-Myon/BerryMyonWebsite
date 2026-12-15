@@ -51,11 +51,24 @@ body:has(.home-hero) .md-header {
 body:has(.home-hero) .md-tabs {
   position: fixed;
   z-index: 5;
+  overflow: visible;
   top: var(--md-header-height, 2.4rem);
   right: 0;
   left: 0;
   box-shadow: 0 1px 0 rgb(80 66 42 / 10%);
   transform: none !important;
+}
+
+body:has(.home-hero) .md-tabs__list {
+  /* Material 的 contain: content 会裁掉页签下方的提示。 */
+  contain: layout style;
+  overflow: visible;
+}
+
+.md-header__button.md-logo img {
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: scale(1.18);
 }
 
 body:has(.home-hero) .md-container,
@@ -87,7 +100,7 @@ body:has(.home-hero) .md-footer {
   margin-top: 0;
 }
 
-.md-main__inner:has(.home-hero) .md-sidebar {
+.md-main__inner:has(.home-hero) .md-sidebar--secondary {
   display: none;
 }
 
@@ -117,14 +130,20 @@ body:has(.home-hero) {
   --home-offset: calc(var(--md-header-height, 2.4rem) + 2.4rem);
   --home-paper: #faf9f5;
   --home-ink: #303a34;
-  --home-line: #b8c2bc;
+  --home-line: #899d94;
+  --route-blue: #286aa5;
+  --route-green: #2c754e;
+  --route-pink: #ac456d;
   background: var(--home-paper);
 }
 
 body[data-md-color-scheme="slate"]:has(.home-hero) {
   --home-paper: #121c25;
   --home-ink: #e1e7e3;
-  --home-line: #4c5c60;
+  --home-line: #718b90;
+  --route-blue: #8db5db;
+  --route-green: #8aba9d;
+  --route-pink: #e098b3;
 }
 
 .home-hero {
@@ -135,6 +154,7 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   color: var(--home-ink);
   font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
   text-align: left;
+  transition: background-color 360ms ease, color 360ms ease;
 }
 
 .map-heading {
@@ -142,18 +162,17 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   z-index: 2;
   top: clamp(1.2rem, 3vh, 2.25rem);
   right: clamp(1.2rem, 4vw, 4rem);
-  display: flex;
+  display: grid;
   width: max-content;
   max-width: calc(100% - 2.4rem);
-  flex-direction: column;
-  align-items: flex-end;
+  justify-items: end;
   text-align: right;
   pointer-events: none;
 }
 
 .home-hero h1 {
   margin: 0;
-  color: var(--home-ink);
+  color: inherit;
   font-family: "STXingkai", "华文行楷", "STKaiti", "KaiTi", cursive;
   font-size: clamp(1.55rem, 3vw, 2.6rem);
   font-weight: 400;
@@ -163,6 +182,9 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
 }
 
 .md-typeset .map-mode {
+  grid-area: 2 / 1;
+  opacity: 1;
+  transition: opacity 260ms ease 150ms, visibility 0s 150ms;
   margin: 1.15rem .4rem 0 0;
   color: var(--home-ink);
   font-family: "STLiti", "华文隶书", "LiSu", "隶书", "STKaiti", "KaiTi", serif;
@@ -224,13 +246,11 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   color: #ee8eb2;
 }
 
-.map-mode--night,
+body:not([data-md-color-scheme="slate"]) .map-mode--night,
 [data-md-color-scheme="slate"] .map-mode--day {
-  display: none;
-}
-
-[data-md-color-scheme="slate"] .map-mode--night {
-  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 180ms ease, visibility 0s 180ms;
 }
 
 .map-shell {
@@ -264,7 +284,36 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
 .map-connections line {
   stroke: var(--home-line);
   stroke-width: 1.25px;
+  stroke-opacity: .62;
+  stroke-linecap: round;
   vector-effect: non-scaling-stroke;
+  transition: stroke 220ms ease, stroke-width 180ms ease, stroke-opacity 180ms ease;
+}
+
+.map-connections .to-research.to-course {
+  stroke-opacity: .78;
+}
+
+.map-connections .to-friends {
+  stroke-opacity: .46;
+}
+
+.gensokyo-map:has(.map-location--cosplay:is(:hover, :focus-within)) .to-cosplay,
+.gensokyo-map:has(.map-location--research:is(:hover, :focus-within)) .to-research,
+.gensokyo-map:has(.map-location--work:is(:hover, :focus-within)) .to-work,
+.gensokyo-map:has(.map-location--course:is(:hover, :focus-within)) .to-course,
+.gensokyo-map:has(.map-location--friends:is(:hover, :focus-within)) .to-friends {
+  stroke: var(--active-route, var(--route-blue));
+  stroke-width: 2px;
+  stroke-opacity: .95;
+}
+
+.gensokyo-map:has(.map-location--cosplay:is(:hover, :focus-within)) {
+  --active-route: var(--route-pink);
+}
+
+.gensokyo-map:has(:is(.map-location--research, .map-location--friends):is(:hover, :focus-within)) {
+  --active-route: var(--route-green);
 }
 
 .map-location {
@@ -301,6 +350,16 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   border-radius: 50%;
   background: var(--marker-deep);
   transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition: background-color 360ms ease, box-shadow 180ms ease;
+}
+
+.map-location:is(:hover, :focus-within) {
+  z-index: 1;
+}
+
+.map-location:is(:hover, :focus-within) .map-point {
+  box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--marker-deep) 18%, transparent);
 }
 
 .md-typeset .map-marker {
@@ -318,7 +377,15 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   white-space: nowrap;
   transform: translateX(-50%);
   pointer-events: auto;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease,
+              opacity 260ms ease 140ms, visibility 0s 140ms;
+}
+
+/* 让鼠标从圆点移到标牌时仍停留在同一条路线。 */
+.map-marker::before {
+  content: "";
+  position: absolute;
+  inset: -.6rem 0 100%;
 }
 
 .md-typeset .map-marker:hover,
@@ -341,9 +408,12 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
 }
 
 /* 日夜只切换入口，五个点及其连线始终保留。 */
-[data-md-color-scheme="default"] .map-marker--friends,
+body:not([data-md-color-scheme="slate"]) .map-marker--friends,
 [data-md-color-scheme="slate"] .map-marker--course {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, visibility 0s 200ms;
 }
 
 [data-md-color-scheme="slate"] .map-location {
@@ -378,9 +448,66 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   color: #ff4b43;
 }
 
+/* 标牌和页签的用途提示不占用布局空间。 */
+body:has(.home-hero) .md-tabs__link {
+  position: relative;
+}
+
+.map-marker .section-purpose,
+.md-tabs__link .section-purpose {
+  position: absolute;
+  top: calc(100% + .45rem);
+  left: 50%;
+  width: max-content;
+  padding: .25rem .6rem;
+  border: 1px solid var(--marker-border, var(--home-line));
+  border-radius: .3rem;
+  background: var(--home-paper);
+  box-shadow: 0 .15rem .5rem rgb(0 0 0 / 9%);
+  color: var(--home-ink);
+  font-size: .68rem;
+  font-weight: 500;
+  line-height: 1.5;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -.15rem);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s 160ms;
+}
+
+.md-tabs__link .section-purpose {
+  top: calc(100% + 1.05rem);
+}
+
+.map-location:is(:hover, :focus-within) .map-marker:not([inert]) .section-purpose,
+.md-tabs__link:is(:hover, :focus-visible) .section-purpose {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+.md-nav__link .section-purpose {
+  margin-left: auto;
+  color: var(--md-default-fg-color--light);
+  font-size: .65rem;
+}
+
 @media screen and (max-width: 76.234375em) {
   body:has(.home-hero) {
     --home-offset: var(--md-header-height, 2.4rem);
+  }
+
+  body:has(.home-hero) .md-header__button.md-logo {
+    display: block;
+  }
+
+  body:has(.home-hero) .md-header__title {
+    margin-left: .25rem;
+  }
+
+  body:has(.home-hero) .md-sidebar--primary {
+    z-index: 7;
   }
 }
 
@@ -690,10 +817,48 @@ body[data-md-color-scheme="slate"]:has(.home-hero) {
   .map-marker__name {
     font-size: .8rem;
   }
+
+  .map-location--friends .section-purpose,
+  .map-location--work .section-purpose,
+  .map-location--course .section-purpose {
+    top: auto;
+    bottom: calc(100% + 1.4rem);
+  }
+}
+
+@media screen and (max-height: 30rem) {
+  .map-location--cosplay .section-purpose,
+  .map-location--research .section-purpose {
+    inset: 50% calc(100% + .45rem) auto auto;
+    transform: translateY(-50%);
+  }
+}
+
+/* Material 切换配色时会把所有过渡时长归零。只恢复首页需要的过渡。 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-md-color-switching] .home-hero,
+  [data-md-color-switching] .map-point,
+  [data-md-color-switching] .map-connections line {
+    transition-duration: 360ms !important;
+  }
+
+  [data-md-color-switching] .map-marker,
+  [data-md-color-switching] .map-mode {
+    transition-duration: 220ms, 0s !important;
+  }
+
+  [data-md-color-switching] .map-marker:not([inert]) {
+    transition-duration: 240ms, 240ms, 240ms, 260ms, 0s !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-typeset .map-marker,
+  .home-hero,
+  .home-hero *,
+  .md-tabs__link .section-purpose {
+    transition: none !important;
+  }
+
   body,
   .md-main,
   .md-content {

@@ -1,6 +1,5 @@
 ---
 hide:
-  - navigation
   - toc
   - footer
 ---
@@ -25,11 +24,11 @@ hide:
   <div class="map-shell">
     <div class="gensokyo-map" aria-label="半妖阁地图">
       <svg class="map-connections" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <line x1="40%" y1="20%" x2="46%" y2="40%"></line>
-        <line x1="46%" y1="40%" x2="34%" y2="67%"></line>
-        <line x1="34%" y1="67%" x2="14%" y2="53%"></line>
-        <line x1="46%" y1="40%" x2="73%" y2="77%"></line>
-        <line x1="34%" y1="67%" x2="73%" y2="77%"></line>
+        <line class="to-cosplay to-research" x1="40%" y1="20%" x2="46%" y2="40%"></line>
+        <line class="to-research to-course" x1="46%" y1="40%" x2="34%" y2="67%"></line>
+        <line class="to-course to-work" x1="34%" y1="67%" x2="14%" y2="53%"></line>
+        <line class="to-research to-friends" x1="46%" y1="40%" x2="73%" y2="77%"></line>
+        <line class="to-course to-friends" x1="34%" y1="67%" x2="73%" y2="77%"></line>
       </svg>
 
       <nav class="map-portals" aria-label="栏目入口">
@@ -71,3 +70,4 @@ hide:
     </div>
   </div>
 </section>
+<script src="javascripts/home.js" defer></script>
