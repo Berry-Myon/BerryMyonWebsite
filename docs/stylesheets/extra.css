@@ -560,6 +560,60 @@ body:has(.home-hero) .md-tabs__link {
   font-size: .72rem;
 }
 
+.md-typeset .overview-records {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(.7rem, 2vw, 1.2rem);
+}
+
+.md-typeset .overview-records h3 {
+  margin: 0;
+  color: var(--course-muted);
+  font-size: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.82;
+}
+
+.md-typeset .overview-records ul {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1rem clamp(.7rem, 2vw, 1.2rem);
+  border-left: 1px solid var(--course-line);
+  list-style: none;
+}
+
+.md-typeset .overview-records ul::before {
+  content: "";
+  position: absolute;
+  top: .91em;
+  left: -.5px;
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: var(--course-muted);
+  transform: translate(-50%, -50%);
+}
+
+.md-typeset .overview-records ul > li {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.md-typeset .overview-records ul > li + li {
+  margin-top: .25rem;
+}
+
+.overview-records li:has(span) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .35em;
+}
+
+.overview-records li span {
+  white-space: nowrap;
+}
+
 .md-typeset .course-figure {
   margin: 1rem 0 1.25rem;
 }
