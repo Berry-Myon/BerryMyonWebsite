@@ -4,6 +4,48 @@
   {{ super() }}
   <style>
     .md-typeset .course-gallery img { height: auto; }
+
+    .md-typeset .cosplay-favorites {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: clamp(.8rem, 3vw, 1.6rem);
+      row-gap: 1rem;
+    }
+    .md-typeset .cosplay-favorites h3 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: 600;
+      line-height: 1.82;
+    }
+    .md-typeset .cosplay-favorites ul {
+      margin: 0;
+      padding-left: clamp(.65rem, 2vw, 1rem);
+      border-left: .1rem solid var(--course-line);
+      list-style: none;
+    }
+    .md-typeset .cosplay-favorites ul > li { margin: 0; }
+    .cosplay-favorites a span { display: inline-block; }
+    @media screen and (max-width: 27rem) {
+      .cosplay-favorites a span { display: block; font-size: .92em; }
+      .cosplay-favorites li:has(a) + li { margin-top: .4rem; }
+    }
+
+    @media screen and (min-width: 76.25em) {
+      .md-typeset .cp-special h2[id] { scroll-margin-top: 5.8rem; }
+    }
+    .md-typeset .cp-special h2 span {
+      display: inline-block;
+      font-size: .7em;
+      letter-spacing: normal;
+    }
+    .md-typeset .cp-special .course-figure p { margin: 0; }
+    .md-typeset .cp-special .course-figure img { height: auto; }
+    @media screen and (min-width: 44.01rem) {
+      .cp-special .course-gallery .course-figure:first-child {
+        grid-row: span 2;
+        align-self: center;
+      }
+    }
   </style>
 {% endblock %}
 
