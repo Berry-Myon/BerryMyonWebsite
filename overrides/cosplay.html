@@ -3,6 +3,12 @@
 {% block extrahead %}
   {{ super() }}
   <style>
+    /* 西行樱庭在窄屏上也保留两列，单张照片只占一格。 */
+    .md-typeset .course-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(.45rem, 2.2vw, .85rem);
+    }
+    .md-typeset .course-gallery .course-figure p { margin: 0; }
     .md-typeset .course-gallery img { height: auto; }
 
     .md-typeset .cosplay-favorites {
@@ -38,13 +44,9 @@
       font-size: .7em;
       letter-spacing: normal;
     }
-    .md-typeset .cp-special .course-figure p { margin: 0; }
-    .md-typeset .cp-special .course-figure img { height: auto; }
-    @media screen and (min-width: 44.01rem) {
-      .cp-special .course-gallery .course-figure:first-child {
-        grid-row: span 2;
-        align-self: center;
-      }
+    .cp-special .course-gallery:first-of-type .course-figure:first-child {
+      grid-row: span 2;
+      align-self: center;
     }
   </style>
 {% endblock %}
