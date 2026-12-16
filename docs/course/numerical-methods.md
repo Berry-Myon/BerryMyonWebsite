@@ -8,9 +8,6 @@ hide:
 
 # 计算方法
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 误差
 
 设 \(x^*\) 为真值，\(x\) 为近似值。取带符号的误差 \(e(x)=x^*-x\)。若 \(|e(x)|\leq\varepsilon\)，称 \(\varepsilon\) 为绝对误差限。当 \(x^*\ne0\) 时，相对误差为
@@ -337,15 +334,3 @@ y_{i-1}-2y_i+y_{i+1}=h^2g(x_i).
 - **幂法**：反复计算 \(y_{k+1}=Ax_k\)，令 \(x_{k+1}=y_{k+1}/\|y_{k+1}\|_\infty\)。当主特征值的模严格大于其他特征值的模，且初始向量含有相应分量时，迭代方向趋近主特征向量的方向。
 - **反幂法**：给定不等于特征值的位移 \(\mu\)，每次解 \((A-\mu I)y_{k+1}=x_k\) 后归一化。离 \(\mu\) 最近的特征值在逆变换后具有最大的模。
 - **Jacobi 旋转法**：对实对称矩阵，选取绝对值最大的非对角元 \(a_{pq}\)，用平面旋转 \(Q\) 使 \(Q^\top A Q\) 在 \((p,q)\) 和 \((q,p)\) 处变为零。迭代至非对角元平方和小于给定阈值，对角元即为特征值的近似值。
-
-</article>
-
-<aside class="course-index" aria-label="寺子屋索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>基础数理</p><a class="is-active" href="numerical-methods.html">计算方法</a><a href="oop.html">OOP</a><a href="embedded-systems.html">嵌入式系统</a></div>
-  <div class="course-index__group"><p>外语</p><a href="english-lexicology.html">英语词汇学</a><a href="japanese.html">日语</a></div>
-  <div class="course-index__group"><p>专业课及其实践</p><a href="robotic-arm.html">机器人学：机械臂</a><a href="mobile-robot.html">机器人学：移动机器人</a><a href="pallet-robot.html">托盘机器人</a><a href="aerial-robot.html">空中机器人</a><a href="cv.html">CV</a><a href="nlp.html">NLP</a><a href="optimization-control.html">最优化控制</a><a href="thesis-sailboat.html">本科毕业设计</a></div>
-  <div class="course-index__group"><p>团队竞赛</p><a href="team.html">团队竞赛</a></div>
-</aside>
-</div>

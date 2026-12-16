@@ -8,9 +8,6 @@ hide:
 
 # 空中机器人
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 实验题目
 
 这门课中完成了无人机动捕系统下自主悬停实验。
@@ -151,15 +148,3 @@ roslaunch so3_quadrotor_simulator simulator_example.launch
 - 检查电池电压、螺旋桨转向和飞控 PID 参数后，完成平稳手控飞行。
 - 悬停测试中出现超调运动、剧烈振荡、动力不足和偏航。
 - 使用 rosbag 记录里程计信息，在 PlotJuggler 中查看曲线，多次修改代码和参数后完成悬停。
-
-</article>
-
-<aside class="course-index" aria-label="寺子屋索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>基础数理</p><a href="numerical-methods.html">计算方法</a><a href="oop.html">OOP</a><a href="embedded-systems.html">嵌入式系统</a></div>
-  <div class="course-index__group"><p>外语</p><a href="english-lexicology.html">英语词汇学</a><a href="japanese.html">日语</a></div>
-  <div class="course-index__group"><p>专业课及其实践</p><a href="robotic-arm.html">机器人学：机械臂</a><a href="mobile-robot.html">机器人学：移动机器人</a><a href="pallet-robot.html">托盘机器人</a><a class="is-active" href="aerial-robot.html">空中机器人</a><a href="cv.html">CV</a><a href="nlp.html">NLP</a><a href="optimization-control.html">最优化控制</a><a href="thesis-sailboat.html">本科毕业设计</a></div>
-  <div class="course-index__group"><p>团队竞赛</p><a href="team.html">团队竞赛</a></div>
-</aside>
-</div>

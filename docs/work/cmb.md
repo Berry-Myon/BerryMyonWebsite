@@ -5,9 +5,6 @@ hide:
 
 # 招商银行
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -180,13 +177,3 @@ const APP = {
 | 自动拒绝 | 红色 | 高风险客户 |
 
 工作台的效率目标是“全程耗时 < 5 分钟，一键导出拜访材料”。
-
-</article>
-
-<aside class="course-index" aria-label="香霖堂索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>实习</p><a href="hemu-street.html">和睦街道办事处</a><a class="is-active" href="cmb.html">招商银行</a><a href="huawei-camera.html">华为</a></div>
-  <div class="course-index__group"><p>校园经历</p><a href="party-branch.html">党支委</a></div>
-</aside>
-</div>

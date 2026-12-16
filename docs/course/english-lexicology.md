@@ -8,9 +8,6 @@ hide:
 
 # 英语词汇学
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## Insult 与 offend：小说里冒犯了谁？
 
 *…his words might offend the alien, but…*（*Analog Science Fiction & Fact*，2005）和 *…it would be an insult to Ham's memory…*（*Heaven's Covenant*，2017）都可以译出“冒犯”的意思。前一句用动词 `offend`，宾语是一个外星人。后一句用名词 `insult`，冒犯的是对逝者的追思。
@@ -74,15 +71,3 @@ COCA 中的每百万词频：
 `comic` 和 `dog` 排在前两位，原因在于专名 *Insult Comic Dog* 反复出现。`injury` 的高频共现则来自固定短语 `add insult to injury`（雪上加霜）。
 
 宗教名称和信徒名称也有区别：在这次检索中，`Islam` 更常与 `insult` 搭配，`Muslims` 更常与 `offend` 搭配。
-
-</article>
-
-<aside class="course-index" aria-label="寺子屋索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>基础数理</p><a href="numerical-methods.html">计算方法</a><a href="oop.html">OOP</a><a href="embedded-systems.html">嵌入式系统</a></div>
-  <div class="course-index__group"><p>外语</p><a class="is-active" href="english-lexicology.html">英语词汇学</a><a href="japanese.html">日语</a></div>
-  <div class="course-index__group"><p>专业课及其实践</p><a href="robotic-arm.html">机器人学：机械臂</a><a href="mobile-robot.html">机器人学：移动机器人</a><a href="pallet-robot.html">托盘机器人</a><a href="aerial-robot.html">空中机器人</a><a href="cv.html">CV</a><a href="nlp.html">NLP</a><a href="optimization-control.html">最优化控制</a><a href="thesis-sailboat.html">本科毕业设计</a></div>
-  <div class="course-index__group"><p>团队竞赛</p><a href="team.html">团队竞赛</a></div>
-</aside>
-</div>

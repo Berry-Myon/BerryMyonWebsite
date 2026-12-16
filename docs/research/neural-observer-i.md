@@ -5,9 +5,6 @@ hide:
 
 # Neural Observer I
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -140,13 +137,3 @@ Point Training 将随机采样的离散误差代入训练。采样点满足条�
 LMI Training 把负定约束和 \(M\) 中对角元素正定写进罚函数。当需要正定的矩阵出现负特征值时，罚函数给出 \(r=10^5\) 的惩罚系数。为避免权重过大，还加入范数正则化。
 
 实验中，单独使用 Point Training 无法降低 MSE。Point 预训练之后再做 LMI Tuning，MSE 下降很快。只使用 LMI Training 的方法大约需要 5 倍时间。
-
-</article>
-
-<aside class="course-index" aria-label="白玉楼索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>论文</p><a href="neurips2026.html">NeurIPS2026（Poster）</a><a href="ieee-caa-jas.html">IEEE/CAA JAS (Under Review)</a></div>
-  <div class="course-index__group"><p>组会</p><a href="lyge.html">LYGE</a><a class="is-active" href="neural-observer-i.html">Neural Observer I</a><a href="feedback-linearization.html">反馈线性化</a><a href="sima.html">SIMA</a><a href="neural-observer-ii.html">Neural Observer II</a><a href="neural-observer-iii.html">Neural Observer III</a><a href="dream2flow.html">Dream2Flow</a><a href="neural-observer-iv.html">Neural Observer IV</a></div>
-</aside>
-</div>

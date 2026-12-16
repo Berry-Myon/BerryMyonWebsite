@@ -8,9 +8,6 @@ hide:
 
 # SRTP
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -122,14 +119,3 @@ void to_initial(void)
 - OpenMV 受芯片算力和图像分辨率限制，不能运行复杂算法。光线变化会带来目标识别误差，并影响运动学控制。
 - 实物中主要使用三个舵机控制，没有完全利用六个舵机。
 - 没有为 Stewart 平台单独设计控制器，平台快速运动能力和跟踪实时性没有完全发挥出来。
-
-</article>
-
-<aside class="course-index" aria-label="竹林隐居索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>竞赛</p><a href="zhongkong.html">“中控杯”机器人竞赛</a><a href="cumcm.html">大学生数模</a><a href="mcm.html">美赛</a><a href="npmcm.html">研究生数模</a></div>
-  <div class="course-index__group"><p>项目</p><a class="is-active" href="srtp.html">SRTP</a></div>
-  <div class="course-index__group"><p>实践</p><a href="alumni.html">回访母校</a><a href="social-practice.html">社会实践</a></div>
-</aside>
-</div>

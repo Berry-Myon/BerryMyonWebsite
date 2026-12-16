@@ -25,15 +25,81 @@ theme:
         name: 切换至浅色模式
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.indexes
+    - navigation.top
 
 nav:
   - 半妖阁: index.md
-  - 寺子屋: course/index.md
-  - 白玉楼: research/index.md
-  - 香霖堂: work/index.md
-  - 西行樱庭: cosplay/index.md
-  - 竹林隐居: friends/index.md
+  - 寺子屋:
+      - course/index.md
+      - 基础数理:
+          - 计算方法: course/numerical-methods.md
+          - OOP: course/oop.md
+          - 嵌入式系统: course/embedded-systems.md
+      - 外语:
+          - 英语词汇学: course/english-lexicology.md
+          - 日语: course/japanese.md
+      - 专业课及其实践:
+          - 机器人学：机械臂: course/robotic-arm.md
+          - 机器人学：移动机器人: course/mobile-robot.md
+          - 托盘机器人: course/pallet-robot.md
+          - 空中机器人: course/aerial-robot.md
+          - CV: course/cv.md
+          - NLP: course/nlp.md
+          - 最优化控制: course/optimization-control.md
+          - 本科毕业设计: course/thesis-sailboat.md
+      - 团队竞赛:
+          - 团队竞赛: course/team.md
+  - 白玉楼:
+      - research/index.md
+      - 论文:
+          - NeurIPS2026（Poster）: research/neurips2026.md
+          - IEEE/CAA JAS (Under Review): research/ieee-caa-jas.md
+      - 组会:
+          - LYGE: research/lyge.md
+          - Neural Observer I: research/neural-observer-i.md
+          - 反馈线性化: research/feedback-linearization.md
+          - SIMA: research/sima.md
+          - Neural Observer II: research/neural-observer-ii.md
+          - Neural Observer III: research/neural-observer-iii.md
+          - Dream2Flow: research/dream2flow.md
+          - Neural Observer IV: research/neural-observer-iv.md
+  - 香霖堂:
+      - work/index.md
+      - 实习:
+          - 和睦街道办事处: work/hemu-street.md
+          - 招商银行: work/cmb.md
+          - 华为: work/huawei-camera.md
+      - 校园经历:
+          - 党支委: work/party-branch.md
+  - 西行樱庭:
+      - cosplay/index.md
+      - CP特别刊: cosplay/cp-special.md
+      - "2025":
+          - 20251129浙高联: cosplay/20251129-zhegaolian.md
+      - "2026":
+          - 20260201苏州THO: cosplay/20260201-suzhou-tho.md
+          - 20260405无锡THO: cosplay/20260405-wuxi-tho.md
+          - 20260502宁波THO: cosplay/20260502-ningbo-tho.md
+          - 20260620浙江THO: cosplay/20260620-zhejiang-tho.md
+          - 20260621浙江THO·古明地恋Only: cosplay/20260621-zhejiang-tho-koishi-only.md
+          - 20260809安徽THO: cosplay/20260809-anhui-tho.md
+          - 20260926杭州游映糸会: cosplay/20260926-hangzhou-youyingxihui.md
+          - 20261024计量例会: cosplay/20261024-jiliang-meetup.md
+          - 20261205广州THO: cosplay/20261205-guangzhou-tho.md
+  - 竹林隐居:
+      - friends/index.md
+      - 竞赛:
+          - “中控杯”机器人竞赛: friends/zhongkong.md
+          - 大学生数模: friends/cumcm.md
+          - 美赛: friends/mcm.md
+          - 研究生数模: friends/npmcm.md
+      - 项目:
+          - SRTP: friends/srtp.md
+      - 实践:
+          - 回访母校: friends/alumni.md
+          - 社会实践: friends/social-practice.md
   - 月下: about/index.md
 
 plugins: []
@@ -42,6 +108,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/navigation.js
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 

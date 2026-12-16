@@ -1,0 +1,75 @@
+{% set section = page.ancestors | last %}
+{% set overview = section.children[0] %}
+{% set articles = namespace(count=0) %}
+{% for item in section.children[1:] %}
+  {% set articles.count = articles.count + (item.children | length if item.children else 1) %}
+{% endfor %}
+{% set headings = page.toc.items[0].children if page.toc else [] %}
+{% set has_toc = headings | length > 1 or (headings and headings[0].children) %}
+
+{% macro article_link(item) %}
+  <a href="{{ item.url | url }}"{% if item == page %} aria-current="page"{% endif %}>{{ '总览' if item == overview else item.title | e }}</a>
+{% endmacro %}
+
+<nav class="course-path" aria-label="当前位置">
+  <a href="{{ nav.homepage.url | url }}">{{ nav.homepage.title | e }}</a>
+  {% if page == overview %}
+    <span aria-current="page">{{ section.title | e }}</span>
+  {% else %}
+    <a href="{{ overview.url | url }}">{{ section.title | e }}</a>
+    {% if page.parent != section %}
+      <a href="#article-list" data-open-list>{{ page.parent.title | e }}</a>
+    {% endif %}
+  {% endif %}
+</nav>
+<div class="course-layout">
+  <aside class="course-index" aria-label="{{ section.title | e }}索引">
+    <div class="course-index__controls" hidden>
+      <button type="button" aria-controls="article-list" aria-expanded="true">
+        文章列表 <span>{{ articles.count }}</span>
+      </button>
+      {% if has_toc %}
+        <button type="button" aria-controls="page-outline" aria-expanded="false">本页目录</button>
+      {% endif %}
+    </div>
+    <nav id="article-list" aria-label="文章列表">
+      {% for item in section.children %}
+        {% if item.children %}
+          <div class="course-index__group">
+            <p>{{ item.title | e }}</p>
+            {% for child in item.children %}
+              {{ article_link(child) }}
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ article_link(item) }}
+        {% endif %}
+      {% endfor %}
+    </nav>
+    {% if has_toc %}
+      <nav id="page-outline" aria-label="本页目录">
+        {% for heading in headings recursive %}
+          <a href="{{ heading.url | e }}" data-level="{{ heading.level }}">{{ heading.title | striptags | e }}</a>
+          {% if heading.children %}{{ loop(heading.children) }}{% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+  </aside>
+  <div class="course-body">
+    <article class="course-main course-article{% if page.meta.article_class %} {{ page.meta.article_class | e }}{% endif %}">
+      {{ page.content }}
+    </article>
+    {% if page != overview %}
+      <nav class="course-neighbors" aria-label="同栏文章">
+        {% for other in [page.previous_page, page.next_page] %}
+          {% if other and other != overview and section in other.ancestors %}
+            <a href="{{ other.url | url }}" rel="{{ 'prev' if loop.first else 'next' }}">
+              <span>{{ '← 上一篇' if loop.first else '下一篇 →' }}</span>
+              {{ other.title | e }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+  </div>
+</div>

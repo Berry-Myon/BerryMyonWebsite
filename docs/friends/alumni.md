@@ -8,9 +8,6 @@ hide:
 
 # 回访母校
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -78,14 +75,3 @@ hide:
 - 节奏感指在规定时间内完成试卷，不在某一题上死磕，也不为了赶时间写得过快。
 - “独木桥”题型指中上难度题，正确方法很快，错误方法复杂且容易出错。
 - 课本小字部分也可能成为冷门考点，复习时不能完全脱离课本。
-
-</article>
-
-<aside class="course-index" aria-label="竹林隐居索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>竞赛</p><a href="zhongkong.html">“中控杯”机器人竞赛</a><a href="cumcm.html">大学生数模</a><a href="mcm.html">美赛</a><a href="npmcm.html">研究生数模</a></div>
-  <div class="course-index__group"><p>项目</p><a href="srtp.html">SRTP</a></div>
-  <div class="course-index__group"><p>实践</p><a class="is-active" href="alumni.html">回访母校</a><a href="social-practice.html">社会实践</a></div>
-</aside>
-</div>

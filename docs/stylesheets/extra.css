@@ -23,10 +23,26 @@ body[data-berry-forced-scheme] [data-md-component="palette"] {
 }
 
 .md-tabs {
-  position: sticky;
-  z-index: 3;
-  top: var(--md-header-height, 2.4rem);
-  transform: none !important;
+  overflow: visible;
+}
+
+/* 回顶键避开页签与窄屏目录。 */
+body .md-top {
+  top: auto !important;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  left: auto;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: .5rem;
+  font-size: 0;
+  transform: none;
+}
+
+body .md-top svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
 }
 
 /* 主页是完整单屏：禁用滚轮滚动，并锁定标题栏的外观与位置。 */
@@ -48,18 +64,7 @@ body:has(.home-hero) .md-header {
   transform: none !important;
 }
 
-body:has(.home-hero) .md-tabs {
-  position: fixed;
-  z-index: 5;
-  overflow: visible;
-  top: var(--md-header-height, 2.4rem);
-  right: 0;
-  left: 0;
-  box-shadow: 0 1px 0 rgb(80 66 42 / 10%);
-  transform: none !important;
-}
-
-body:has(.home-hero) .md-tabs__list {
+.md-tabs__list {
   /* Material 的 contain: content 会裁掉页签下方的提示。 */
   contain: layout style;
   overflow: visible;
@@ -449,8 +454,13 @@ body:not([data-md-color-scheme="slate"]) .map-marker--friends,
 }
 
 /* 标牌和页签的用途提示不占用布局空间。 */
-body:has(.home-hero) .md-tabs__link {
+.md-tabs__link {
   position: relative;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  font-weight: 700;
+  box-shadow: 0 .18rem var(--md-accent-fg-color);
 }
 
 .map-marker .section-purpose,
@@ -460,11 +470,11 @@ body:has(.home-hero) .md-tabs__link {
   left: 50%;
   width: max-content;
   padding: .25rem .6rem;
-  border: 1px solid var(--marker-border, var(--home-line));
+  border: 1px solid var(--marker-border, var(--home-line, var(--md-default-fg-color--lightest)));
   border-radius: .3rem;
-  background: var(--home-paper);
+  background: var(--home-paper, var(--md-default-bg-color));
   box-shadow: 0 .15rem .5rem rgb(0 0 0 / 9%);
-  color: var(--home-ink);
+  color: var(--home-ink, var(--md-default-fg-color));
   font-size: .68rem;
   font-weight: 500;
   line-height: 1.5;
@@ -512,6 +522,8 @@ body:has(.home-hero) .md-tabs__link {
 }
 
 .md-typeset .course-layout {
+  --reading-offset: calc(var(--md-header-height, 2.4rem) + 3.2rem);
+  --course-active: #246747;
   --course-blue: #3478b9;
   --course-green: #34855b;
   --course-red: #d71920;
@@ -656,6 +668,7 @@ body:has(.home-hero) .md-tabs__link {
 }
 
 [data-md-color-scheme="slate"] .md-typeset .course-layout {
+  --course-active: #f2c776;
   --course-ink: #dce9dd;
   --course-muted: #9fb4a4;
   --course-paper: rgb(18 31 24 / 70%);
@@ -681,64 +694,152 @@ body:has(.home-hero) .md-tabs__link {
   margin-bottom: .18rem;
 }
 
-.md-typeset .course-index {
-  position: sticky;
-  top: calc(var(--md-header-height, 2.4rem) + 3.2rem);
-  max-height: calc(100vh - 6.4rem);
-  overflow: auto;
-  padding: .12rem 0 .4rem .82rem;
-  border-left: .05rem solid var(--md-default-fg-color--lightest);
-  background: transparent;
-  box-shadow: none;
-}
-
-.md-typeset .course-index__title {
-  margin: 0 0 .5rem;
-  color: var(--md-default-fg-color--light);
+.md-typeset .course-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .32rem;
+  margin: 0 0 .65rem;
   font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-}
-
-.md-typeset .course-index__home,
-.md-typeset .course-index__group a {
-  display: block;
-  margin: 0;
-  padding: .18rem 0;
-  border-radius: 0;
   color: var(--md-default-fg-color--light);
-  font-size: .64rem;
-  line-height: 1.35;
-  text-decoration: none;
-  transition: color 160ms ease;
 }
 
-.md-typeset .course-index__group {
-  margin-top: .55rem;
-  padding-top: 0;
-  border-top: 0;
+.course-path > * + *::before {
+  content: "/";
+  margin-right: .32rem;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .course-path a:not(:hover, :focus-visible) {
+  color: inherit;
+}
+
+.course-body {
+  min-width: 0;
+  grid-area: 1 / 1;
+}
+
+.md-typeset .course-article h1 {
+  margin: 0 0 1rem;
+}
+
+.md-typeset .course-article :is(h1, h2, h3)[id] {
+  scroll-margin-top: var(--reading-offset);
+}
+
+.md-typeset .course-index {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: var(--reading-offset);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--reading-offset) - 1rem);
+  padding-left: .85rem;
+  border-left: 1px solid var(--course-line);
+  font-size: .7rem;
+}
+
+.md-typeset .course-index:has(.course-index__controls[hidden]) {
+  position: static;
+}
+
+.course-index [hidden] {
+  display: none;
+}
+
+.course-index__controls {
+  display: flex;
+  flex-shrink: 0;
+  margin-bottom: .28rem;
+  border-bottom: 1px solid var(--course-line);
+}
+
+.course-index__controls button {
+  flex: 1;
+  padding: .42rem .18rem;
+  border-bottom: 2px solid transparent;
+  color: var(--course-muted);
+  cursor: pointer;
+}
+
+.course-index__controls button:only-child {
+  text-align: left;
+}
+
+.course-index__controls span {
+  font-size: .62rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.course-index__controls button[aria-expanded="true"] {
+  border-color: currentColor;
+  color: var(--course-active);
+  font-weight: 700;
+}
+
+.course-index nav {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.md-typeset .course-index a {
+  display: block;
+  padding: .21rem .4rem;
+  color: var(--course-muted);
+  line-height: 1.45;
+  border-radius: .2rem;
+}
+
+.md-typeset .course-index a[data-level="3"] {
+  padding-left: 1.1rem;
+  font-size: .65rem;
 }
 
 .md-typeset .course-index__group p {
-  margin: .2rem 0 .12rem;
-  color: var(--md-default-fg-color);
+  margin: .48rem .4rem .1rem;
   font-size: .68rem;
   font-weight: 700;
   letter-spacing: .02em;
 }
 
-.md-typeset .course-index__home:hover,
-.md-typeset .course-index__group a:hover,
-.md-typeset .course-index__home:focus-visible,
-.md-typeset .course-index__group a:focus-visible,
-.md-typeset .course-index .is-active {
-  background: transparent;
-  color: var(--md-accent-fg-color);
-  transform: none;
+.md-typeset .course-index a:is(:hover, :focus-visible, [aria-current]),
+.course-index__controls button:hover {
+  color: var(--course-active);
+  background: color-mix(in srgb, var(--course-active) 7%, transparent);
 }
 
-.md-typeset .course-index .is-active {
-  font-weight: 900;
+.md-typeset .course-index [aria-current] {
+  font-weight: 700;
+  box-shadow: inset .13rem 0 currentColor;
+}
+
+.course-neighbors {
+  display: flex;
+  gap: 1rem;
+  border-top: 1px solid var(--course-line);
+  padding-top: .8rem;
+  font-size: .76rem;
+}
+
+.md-typeset .course-neighbors a {
+  max-width: 48%;
+  color: var(--course-active);
+}
+
+.course-neighbors a:hover {
+  text-decoration: underline;
+}
+
+.course-neighbors span {
+  display: block;
+  font-size: .65rem;
+  color: var(--course-muted);
+}
+
+.course-neighbors [rel="next"] {
+  margin-left: auto;
+  text-align: right;
 }
 
 .md-typeset .course-team {
@@ -802,21 +903,134 @@ body:has(.home-hero) .md-tabs__link {
   text-shadow: 0 .08rem .35rem rgb(23 107 58 / 22%);
 }
 
-@media screen and (max-width: 44rem) {
+.section-copy {
+  position: relative;
+  width: 1.5rem;
+  height: 1.35rem;
+  margin-left: .2rem;
+  color: var(--course-muted);
+  font: 600 .9rem/1 sans-serif;
+  opacity: .55;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.section-copy::before {
+  content: "#";
+}
+
+@media (hover: hover) {
+  .course-article :is(h2, h3):not(:hover, :focus-within) .section-copy:not(.is-copied) {
+    opacity: 0;
+  }
+}
+
+.section-copy:is(:hover, :focus-visible, .is-copied) {
+  opacity: 1;
+  color: var(--course-active);
+}
+
+.section-copy.is-copied::before {
+  content: "✓";
+}
+
+/* 总览的年份与偏好标签在窄屏不为复制图标多占一列。 */
+.overview-records .section-copy,
+.cosplay-favorites .section-copy {
+  display: block;
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .overview-records h3,
+  .cosplay-favorites h3 {
+    position: relative;
+  }
+
+  .overview-records .section-copy,
+  .cosplay-favorites .section-copy {
+    position: absolute;
+    top: 1.35rem;
+    left: 0;
+  }
+}
+
+@media screen and (min-width: 56.01em) and (max-width: 76.234375em) {
   .md-typeset .course-layout {
-    grid-template-columns: 1fr;
+    --reading-offset: calc(var(--md-header-height, 2.4rem) + .8rem);
+    grid-template-columns: minmax(0, 1fr) 13rem;
+  }
+}
+
+@media screen and (max-width: 56em) {
+  .md-typeset .course-layout {
+    --reading-offset: calc(var(--md-header-height, 2.4rem) + 3rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
   }
 
   .md-typeset .course-index {
-    position: static;
-    max-height: none;
-    order: -1;
-  }
-
-  .md-typeset .course-index__group a,
-  .md-typeset .course-index__home {
+    grid-area: auto;
+    top: var(--md-header-height, 2.4rem);
+    z-index: 2;
+    border: 0;
+    padding: 0;
+    background: var(--md-default-bg-color);
     font-size: .76rem;
   }
+
+  .course-body {
+    grid-area: auto;
+  }
+
+  .course-index__controls {
+    height: 2.45rem;
+    margin: 0;
+  }
+
+  .course-index__controls button::after {
+    content: "";
+    display: inline-block;
+    width: .34rem;
+    height: .34rem;
+    margin: 0 0 .14rem .45rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  .course-index__controls button[aria-expanded="true"]::after {
+    transform: translateY(.14rem) rotate(225deg);
+  }
+
+  .course-index nav {
+    max-height: min(55dvh, 100dvh - var(--reading-offset) - 1rem);
+    padding: .3rem;
+    border: 1px solid var(--course-line);
+    background: var(--md-default-bg-color);
+    box-shadow: 0 .45rem 1rem var(--course-shadow);
+  }
+
+  .course-index__controls:not([hidden]) ~ nav {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+  }
+
+  .md-typeset .course-index a {
+    padding: .52rem .48rem;
+  }
+
+  .md-typeset .course-index a[data-level="3"] {
+    font-size: .74rem;
+  }
+
+  .md-typeset .course-index__group p {
+    font-size: .74rem;
+  }
+}
+
+@media screen and (max-width: 44rem) {
 
   .md-typeset .course-gallery {
     grid-template-columns: 1fr;

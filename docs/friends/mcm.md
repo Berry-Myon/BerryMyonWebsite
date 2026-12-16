@@ -8,9 +8,6 @@ hide:
 
 # 美赛
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -121,15 +118,4 @@ plan = max(feasible_plans, key=predicted_return)
 ![交易成本敏感性二](../assets/friends/mcm/mcm-figure-25.png)
 <figcaption>另一组黄金交易成本扰动结果。</figcaption>
 </figure>
-</div>
-
-</article>
-
-<aside class="course-index" aria-label="竹林隐居索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>竞赛</p><a href="zhongkong.html">“中控杯”机器人竞赛</a><a href="cumcm.html">大学生数模</a><a class="is-active" href="mcm.html">美赛</a><a href="npmcm.html">研究生数模</a></div>
-  <div class="course-index__group"><p>项目</p><a href="srtp.html">SRTP</a></div>
-  <div class="course-index__group"><p>实践</p><a href="alumni.html">回访母校</a><a href="social-practice.html">社会实践</a></div>
-</aside>
 </div>

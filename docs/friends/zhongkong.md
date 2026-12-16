@@ -8,9 +8,6 @@ hide:
 
 # “中控杯”机器人竞赛
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -69,14 +66,3 @@ hide:
 购物车由机器人带动，需要尽量降低机器人重心，控制购物车高度，避免行进或转弯时翻车。
 
 抓取时还会遇到“抓空”问题。处理方案有两种：在机械臂合适位置增加距离传感器进行定位补正，或适当加长机械臂提高容错率，同时控制机械臂重量。
-
-</article>
-
-<aside class="course-index" aria-label="竹林隐居索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>竞赛</p><a class="is-active" href="zhongkong.html">“中控杯”机器人竞赛</a><a href="cumcm.html">大学生数模</a><a href="mcm.html">美赛</a><a href="npmcm.html">研究生数模</a></div>
-  <div class="course-index__group"><p>项目</p><a href="srtp.html">SRTP</a></div>
-  <div class="course-index__group"><p>实践</p><a href="alumni.html">回访母校</a><a href="social-practice.html">社会实践</a></div>
-</aside>
-</div>

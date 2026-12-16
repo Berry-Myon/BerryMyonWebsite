@@ -1,0 +1,10 @@
+{# 抽屉只列一级栏目，文章由页面内的索引负责。 #}
+{% macro render(item, path, level, parent=None) %}
+  {% set target = item.children[0] if item.children else item %}
+  <li class="md-nav__item{% if item.active %} md-nav__item--active{% endif %}">
+    <a class="md-nav__link{% if item.active %} md-nav__link--active{% endif %}"
+       href="{{ target.url | url }}"{% if item.active %} aria-current="{{ 'page' if target == page else 'true' }}"{% endif %}>
+      {{ item.title | e }}
+    </a>
+  </li>
+{% endmacro %}

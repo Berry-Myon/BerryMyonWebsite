@@ -5,9 +5,6 @@ hide:
 
 # 党支委
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基本记录
 
 | 项目 | 记录 |
@@ -107,13 +104,3 @@ hide:
 退休教师分享了教育经历与治学体会，也谈到自动化专业在流程工业控制、无人机控制等方向的发展。
 
 同学提问集中在控制学科的挑战与机遇、人工智能与自动化结合、青年学生如何参与国家和社会重大项目等问题。
-
-</article>
-
-<aside class="course-index" aria-label="香霖堂索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>实习</p><a href="hemu-street.html">和睦街道办事处</a><a href="cmb.html">招商银行</a><a href="huawei-camera.html">华为</a></div>
-  <div class="course-index__group"><p>校园经历</p><a class="is-active" href="party-branch.html">党支委</a></div>
-</aside>
-</div>

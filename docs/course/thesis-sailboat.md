@@ -8,9 +8,6 @@ hide:
 
 # 本科毕业设计
 
-<div class="course-layout" markdown="1">
-<article class="course-main course-article" markdown="1">
-
 ## 基于强化学习的无人帆船运动控制
 
 帆船从 \((70,15)\) 出发，驶向目标点 \((45,25)\)，风向固定为 \(-\pi/2\)。起航时，船离目标较远，航向偏差也大，线性反馈给出的航速和转速很快同时达到上限。怎样让帆船在急转弯前先减速？在相同的起点和终点之间，不同的控制策略又会走出怎样的航线？
@@ -200,16 +197,4 @@ A2C 用 106 步就进入目标圆，累计损失却最高。PPO 航行了 191 �
 [![改变采样间隔前后的 PPO 累计损失](../assets/course/thesis-sailboat/ppo-cost.png)](../assets/course/thesis-sailboat/ppo-cost.png)
 <figcaption>改变采样间隔前后的 PPO 累计损失</figcaption>
 </figure>
-</div>
-
-</article>
-
-<aside class="course-index" aria-label="寺子屋索引">
-  <p class="course-index__title">文章列表</p>
-  <a class="course-index__home" href="index.html">总览</a>
-  <div class="course-index__group"><p>基础数理</p><a href="numerical-methods.html">计算方法</a><a href="oop.html">OOP</a><a href="embedded-systems.html">嵌入式系统</a></div>
-  <div class="course-index__group"><p>外语</p><a href="english-lexicology.html">英语词汇学</a><a href="japanese.html">日语</a></div>
-  <div class="course-index__group"><p>专业课及其实践</p><a href="robotic-arm.html">机器人学：机械臂</a><a href="mobile-robot.html">机器人学：移动机器人</a><a href="pallet-robot.html">托盘机器人</a><a href="aerial-robot.html">空中机器人</a><a href="cv.html">CV</a><a href="nlp.html">NLP</a><a href="optimization-control.html">最优化控制</a><a class="is-active" href="thesis-sailboat.html">本科毕业设计</a></div>
-  <div class="course-index__group"><p>团队竞赛</p><a href="team.html">团队竞赛</a></div>
-</aside>
 </div>

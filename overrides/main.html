@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{% block content %}
+  {% if page and page.parent %}
+    {% include "partials/section.html" %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {% if page and page.meta and page.meta.forced_scheme %}
